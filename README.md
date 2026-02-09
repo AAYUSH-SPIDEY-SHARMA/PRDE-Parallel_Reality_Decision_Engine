@@ -53,7 +53,7 @@ The web frontend provides a rich, interactive experience:
 - **Parallel World Explorer** — See how each of the 5 agents models the future
 - **Adversarial Debate** — Watch agents attack and support arguments in real-time
 - **SPRT Convergence** — Track the statistical test as it converges (or refuses)
-- **Final Verdict** — Robust/Fragile/Refused outcome with confidence metrics
+- **Final Verdict** — Robust/Fragile/Refused outcome with convergence indicators
 
 ---
 
@@ -110,13 +110,13 @@ FINAL VERDICT
   Evidence Citations: 10
 
   ═══ CROSS-WORLD SUMMARY ═══
-  🌟 OPTIMIST      │ STRONG SUPPORT   │ High probability of achieving objectives
+  🌟 OPTIMIST      │ STRONG SUPPORT   │ Strong evidence accumulation under this world model
   ⚖️ PRAGMATIST    │ CONDITIONAL      │ Achievable with risk mitigation
   📊 ANALYST       │ FAVORABLE        │ Net positive economic value confirmed
   🎯 STRATEGIST    │ STRATEGIC        │ Strategic value beyond economics
   🔍 SKEPTIC       │ OPPOSES          │ Downside manageable with hedging
 
-  Confidence: [████████████████████████████░░] 86.8%
+  Evidence Level: [████████████████████████████░░] 86.8%
 ```
 
 ---
@@ -189,6 +189,25 @@ gEMINI/
 - **Rate limiting** with configurable delays
 - **Preflight validation** before live API calls
 - **Single-run enforcement** in live mode
+
+---
+
+## ⚠️ About the Evidence Indicator
+
+The evidence bar shown in PRDE outputs **does NOT represent probability of correctness**, recommendation strength, or likelihood of success.
+
+It is a **normalized visualization of SPRT evidence accumulation** — i.e., how far the debate process has progressed toward a statistical convergence boundary.
+
+Key properties:
+- It is **NOT** a probability
+- It does **NOT** imply correctness
+- It does **NOT** authorize action
+- It **cannot** override a `FAILED_UNCERTAIN` verdict
+
+A value of 86.8% means:
+> "86.8% of the required statistical evidence threshold has been accumulated — not that the decision is 86.8% likely to be correct."
+
+PRDE decisions are governed exclusively by SPRT threshold crossings, not by this indicator.
 
 ---
 

@@ -56,7 +56,7 @@ python run_prde.py --live --delay auto # Auto-delay based on RPM
 ### 1. Structured JSON Output
 All agent responses are schema-validated. The API enforces JSON output matching predefined schemas for:
 - World model generation
-- Argument construction (claim + evidence + confidence)
+- Argument construction (claim + evidence + weight)
 - Decision stances
 
 ### 2. Thought Signatures

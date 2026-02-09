@@ -965,7 +965,7 @@
                     stance: 'STRONG SUPPORT',
                     scenario: 'Best-case analysis indicates strong potential for success with optimal execution.',
                     axioms: ['Favorable market conditions', 'Strong policy support', 'Technology readiness'],
-                    outcome: 'High probability of achieving stated objectives with maximum ROI.'
+                    outcome: 'Strong evidence accumulation under this world model.'
                 },
                 {
                     id: 'realist',
@@ -1024,7 +1024,7 @@
                 rounds: 5,
                 worlds: 5,
                 citations: 10,
-                confidence: 0.876,
+                evidence_level: 0.876,
                 sprt: { llr: -3.847, upper_threshold: 4.595, lower_threshold: -4.595, converged: true }
             };
         }
@@ -1261,7 +1261,7 @@
             .conditions-list li { margin-bottom: 0.75rem; font-size: 0.95rem; }
             .conditions-list strong { color: var(--accent); }
             
-            .confidence-section { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--bg-dark); border-radius: 8px; }
+            .confidence-section { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--bg-dark); border-radius: 8px; }  /* evidence level section */
             .conf-label { font-size: 0.9rem; color: var(--text-muted); }
             .conf-bar { flex: 1; height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
             .conf-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 5px; animation: fillBar 1.5s ease forwards; }
@@ -1483,9 +1483,9 @@
                         </div>
                     </div>
 
-                    <!-- Confidence Bar -->
+                    <!-- Evidence Level Bar (SPRT convergence progress, NOT probability) -->
                     <div class="confidence-section">
-                        <span class="conf-label">Overall Confidence</span>
+                        <span class="conf-label">SPRT Evidence Level</span>
                         <div class="conf-bar"><div class="conf-fill"></div></div>
                         <span class="conf-value">87.6%</span>
                     </div>

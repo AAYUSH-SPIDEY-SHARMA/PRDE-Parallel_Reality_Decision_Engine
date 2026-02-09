@@ -158,7 +158,7 @@ def format_response(result: dict, query: str, run_id: str, mode: str) -> dict:
         'rounds': len(debate_data),
         'worlds': len(worlds_data),
         'citations': sum(1 for d in debate_data if d.get('evidence')),
-        'confidence': min(0.95, final_utility + 0.1) if is_robust else max(0.3, final_utility - 0.1),
+        'evidence_level': min(0.95, final_utility + 0.1) if is_robust else max(0.3, final_utility - 0.1),
         'sprt': {
             'llr': sprt_state.get('log_likelihood_ratio', sprt_state.get('llr', 0)),
             'upper_threshold': sprt_state.get('upper_threshold', 4.595),

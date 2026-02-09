@@ -269,13 +269,14 @@ def print_results(result: dict, is_live: bool, client, verbose: bool):
             outcome = outcome[:57] + '...'
         print(f"  {emoji} {name:12s} │ {stance:16s} │ {outcome}")
     
-    # ── Confidence ──
-    confidence = min(0.95, utility + 0.1) if is_robust else max(0.3, utility - 0.1) if isinstance(utility, (int, float)) else 0.5
-    conf_pct = confidence * 100
+    # ── Evidence Level (SPRT convergence progress, NOT probability) ──
+    evidence_level = min(0.95, utility + 0.1) if is_robust else max(0.3, utility - 0.1) if isinstance(utility, (int, float)) else 0.5
+    ev_pct = evidence_level * 100
     bar_len = 30
-    filled = int(bar_len * confidence)
+    filled = int(bar_len * evidence_level)
     bar = '█' * filled + '░' * (bar_len - filled)
-    print(f"\n  Confidence: [{bar}] {conf_pct:.1f}%")
+    print(f"\n  Evidence Level: [{bar}] {ev_pct:.1f}%")
+    print("  (SPRT convergence progress — NOT probability of correctness)")
 
 
 def print_footer(is_live: bool, client):

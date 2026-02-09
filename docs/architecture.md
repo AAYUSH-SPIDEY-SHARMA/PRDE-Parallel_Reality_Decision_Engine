@@ -68,7 +68,7 @@ Implements **Quantitative Bipolar Argumentation Frameworks**:
 
 ```
 Algorithm:
-1. Arguments are nodes with base confidence weights
+1. Arguments are nodes with base evidence weights
 2. Relations are SUPPORT (+1) or ATTACK (-1) edges
 3. Strength propagation via damped iteration (d=2.5, 20 iterations)
 4. Sigmoid squashing maps logit-space to [0,1] probabilities
