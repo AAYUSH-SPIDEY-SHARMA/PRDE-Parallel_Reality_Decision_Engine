@@ -1,0 +1,46 @@
+{
+  "argument": {
+    "title": "argument",
+    "type": "object",
+    "properties": {
+      "argument_id": {"type": "string"},
+      "agent_id": {"type": "string"},
+      "turn_index": {"type": "integer"},
+      "target_argument_id": {"type": ["string", "null"]},
+      "type": {"type": "string", "enum": ["SUPPORT", "ATTACK"]},
+      "claim": {"type": "string"},
+      "premise_source": {"type": "string"},
+      "weight": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+      "thought_signature": {"type": "string"}
+    },
+    "required": ["argument_id", "agent_id", "type", "claim", "weight"]
+  },
+  "decision_context": {
+    "title": "decision_context",
+    "type": "object",
+    "properties": {
+      "decision_id": {"type": "string"},
+      "decision_variable": {"type": "string"},
+      "decision_type": {"type": "string", "enum": ["BINARY", "TERNARY", "MULTI_OPTION"]},
+      "options": {"type": "array", "items": {"type": "string"}},
+      "domain": {"type": "string"},
+      "stake_level": {"type": "string"},
+      "time_horizon": {"type": "string"}
+    },
+    "required": ["decision_id", "decision_variable", "decision_type"]
+  },
+  "world_model": {
+    "title": "world_model",
+    "type": "object",
+    "properties": {
+      "world_id": {"type": "string"},
+      "world_type": {"type": "string", "enum": ["OPTIMISTIC", "BASELINE", "PESSIMISTIC"]},
+      "steep_factors": {"type": "object"},
+      "hard_axioms": {"type": "array", "items": {"type": "string"}},
+      "forbidden_assumptions": {"type": "array", "items": {"type": "string"}},
+      "collapse_conditions": {"type": "array", "items": {"type": "string"}},
+      "decision_stance": {"type": "string", "enum": ["FAVORS", "CONDITIONAL", "OPPOSES"]}
+    },
+    "required": ["world_id", "world_type", "decision_stance"]
+  }
+}

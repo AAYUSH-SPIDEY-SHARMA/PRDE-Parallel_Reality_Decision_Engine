@@ -1,0 +1,12 @@
+{
+    "mock_signatures": {
+        "agent-baseline-round-1": "mock-sig-baseline-r1-abc123def456",
+        "agent-baseline-round-2": "mock-sig-baseline-r2-ghi789jkl012",
+        "agent-optimistic-round-1": "mock-sig-optimistic-r1-mno345pqr678",
+        "agent-optimistic-round-2": "mock-sig-optimistic-r2-stu901vwx234",
+        "agent-pessimistic-round-1": "mock-sig-pessimistic-r1-yza567bcd890",
+        "agent-pessimistic-round-2": "mock-sig-pessimistic-r2-efg123hij456"
+    },
+    "signature_format": "mock-sig-{role}-r{round}-{hash}",
+    "description": "Deterministic mock thought signatures for testing. These mirror live Gemini signatures but are stable across runs."
+}

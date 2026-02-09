@@ -1,0 +1,11 @@
+{
+    "argument_id": "mock-arg-001",
+    "agent_id": "agent-baseline-mock",
+    "turn_index": 1,
+    "target_argument_id": null,
+    "type": "SUPPORT",
+    "claim": "This is a baseline argument supporting the decision based on expected world conditions.",
+    "premise_source": "Baseline world model axiom 1: Economic growth continues at 2-3% annually",
+    "weight": 0.7,
+    "thought_signature": "mock-sig-baseline-r1-abc123def456"
+}
